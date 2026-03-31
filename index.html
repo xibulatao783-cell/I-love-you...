@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Para kay Sia 💖</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            background-color: #A2D2FF; /* Baby Blue Background */
+            font-family: 'Arial', sans-serif;
+            overflow: hidden;
+            flex-direction: column;
+        }
+
+        #start-overlay {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: #A2D2FF;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 100;
+            cursor: pointer;
+        }
+
+        .start-text {
+            color: white;
+            font-size: 20px;
+            font-weight: bold;
+            border: 2px solid white;
+            padding: 12px 25px;
+            border-radius: 30px;
+            animation: pulse 1s infinite;
+        }
+
+        .heart-container {
+            display: none;
+            position: relative;
+            width: 400px;
+            height: 400px;
+            animation: pulse 1.5s ease-in-out infinite;
+        }
+
+        .text-heart {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            color: white;
+            font-size: 8.5px;
+            line-height: 10px;
+            text-align: center;
+            word-wrap: break-word;
+            clip-path: path('M200 380 C200 380 20 280 20 130 A80 80 0 0 1 185 130 A80 80 0 0 1 380 130 C380 280 200 380 200 380 Z');
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+            100% { transform: scale(1); }
+        }
+
+        /* Clickable Spotify Button */
+        .spotify-btn {
+            display: none;
+            margin-top: 30px;
+            padding: 10px 20px;
+            background-color: #1DB954; /* Spotify Green */
+            color: white;
+            text-decoration: none;
+            border-radius: 50px;
+            font-weight: bold;
+            font-size: 14px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+            transition: 0.3s;
+            z-index: 10;
+        }
+
+        .spotify-btn:hover {
+            transform: scale(1.1);
+            background-color: #1ed760;
+        }
+    </style>
+</head>
+<body>
+
+    <div id="start-overlay" onclick="startSurprise()">
+        <div class="start-text">Click to Open, Sia 💖</div>
+    </div>
+
+    <div class="heart-container" id="heart">
+        <div class="text-heart" id="love-text"></div>
+    </div>
+
+    <!-- Eto yung Clickable Link papuntang Spotify -->
+    <a href="https://spotify.com" 
+       target="_blank" 
+       class="spotify-btn" 
+       id="spotify-link">
+        Listen to Snow On The Beach 🎶
+    </a>
+
+    <script>
+        function startSurprise() {
+            document.getElementById('start-overlay').style.display = 'none';
+            document.getElementById('heart').style.display = 'block';
+            document.getElementById('spotify-link').style.display = 'block';
+            
+            const textElement = document.getElementById('love-text');
+            const message = "I Love You Sia ";
+            textElement.innerText = message.repeat(3000); 
+        }
+    </script>
+</body>
+</html>
